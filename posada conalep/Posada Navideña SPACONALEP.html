@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Posada Navideña SPACONALEP</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Playball&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --red: #8c2a20;
+        --deep: #6b2118;
+        --cream: #f6e9e2;
+        --green: #1f2a17;
+        --gold: #a8782b;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --red: #8c2a20;
+          --deep: #6b2118;
+          --cream: #f6e9e2;
+          --green: #1f2a17;
+          --gold: #a8782b;
+        }
+      }
+      :root[data-theme="dark"] {
+        --red: #8c2a20;
+        --deep: #6b2118;
+        --cream: #f6e9e2;
+        --green: #1f2a17;
+        --gold: #a8782b;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e9e4e1;
+        font-family: "Cinzel", serif;
+        color: var(--green);
+      }
+      .wrap {
+        max-width: 480px;
+        margin: 0 auto;
+        background: var(--cream);
+        overflow: hidden;
+      }
+      .stripes {
+        background: repeating-linear-gradient(
+          90deg,
+          var(--cream) 0 38px,
+          var(--red) 38px 76px
+        );
+        padding: 56px 0;
+        display: flex;
+        justify-content: center;
+      }
+      .card {
+        width: 80%;
+        background: var(--cream);
+        border: 1px solid #c9a79c;
+        padding: 10px;
+      }
+      .inner {
+        border: 1px solid var(--red);
+        padding: 30px 22px;
+        text-align: center;
+        position: relative;
+      }
+      .script {
+        font-family: "Great Vibes", cursive;
+        color: var(--green);
+        font-size: 30px;
+        line-height: 1.2;
+        margin: 0;
+      }
+      .title {
+        font-weight: 700;
+        color: var(--red);
+        font-size: 25px;
+        letter-spacing: 1px;
+        margin: 4px 0;
+        text-transform: uppercase;
+      }
+      .big {
+        font-size: 30px;
+      }
+      .gold {
+        font-family: "Playball", cursive;
+        color: var(--gold);
+        font-size: 34px;
+        margin: 6px 0;
+      }
+      .photo {
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        margin: 20px auto;
+        border: 3px solid var(--red);
+        background: var(--cream);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: var(--red);
+        text-align: center;
+        padding: 0;
+        background: #fff;
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .count {
+        background: var(--deep);
+        color: var(--cream);
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 36px 10px;
+      }
+      .count div {
+        text-align: center;
+        font-family: "Great Vibes", cursive;
+      }
+      .count b {
+        display: block;
+        font-size: 46px;
+        font-weight: 400;
+        line-height: 1;
+      }
+      .count span {
+        font-size: 20px;
+        opacity: 0.8;
+      }
+      .quote {
+        padding: 60px 36px;
+        text-align: center;
+        font-family: "Great Vibes", cursive;
+        color: var(--deep);
+        font-size: 34px;
+        line-height: 1.25;
+        position: relative;
+      }
+      .quote:before,
+      .quote:after,
+      .rsvp:before,
+      .rsvp:after {
+        content: "";
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        border: 2px solid #9bb08f;
+        opacity: 0.7;
+      }
+      .quote:before {
+        top: 26px;
+        left: 26px;
+        border-right: 0;
+        border-bottom: 0;
+      }
+      .quote:after {
+        bottom: 26px;
+        right: 26px;
+        border-left: 0;
+        border-top: 0;
+      }
+      .addr {
+        font-size: 22px;
+        margin: 30px 0 14px;
+      }
+      .addr-t {
+        font-family: "Great Vibes", cursive;
+        color: var(--red);
+        font-size: 28px;
+        line-height: 1.25;
+        margin: 0 0 24px;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--green);
+        color: var(--cream);
+        border: 0;
+        border-radius: 40px;
+        padding: 15px 28px;
+        font-family: "Cinzel", serif;
+        font-size: 15px;
+        letter-spacing: 1px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .rsvp {
+        background: var(--deep);
+        color: var(--cream);
+        padding: 64px 30px;
+        text-align: center;
+        position: relative;
+      }
+      .rsvp:before {
+        top: 28px;
+        left: 28px;
+        border-color: #d8c3b8;
+        border-right: 0;
+        border-bottom: 0;
+      }
+      .rsvp:after {
+        bottom: 28px;
+        right: 28px;
+        border-color: #d8c3b8;
+        border-left: 0;
+        border-top: 0;
+      }
+      .rsvp p.s {
+        font-family: "Great Vibes", cursive;
+        font-size: 31px;
+        line-height: 1.25;
+        margin: 0 0 26px;
+      }
+      .rsvp .btn {
+        background: var(--green);
+      }
+      form {
+        display: none;
+        margin-top: 26px;
+        text-align: left;
+      }
+      form.open {
+        display: block;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        letter-spacing: 1px;
+        margin: 14px 0 6px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #d8c3b8;
+        background: var(--cream);
+        color: var(--green);
+        font:
+          16px "Cinzel",
+          serif;
+      }
+      .ok {
+        display: none;
+        margin-top: 22px;
+        font-family: "Great Vibes", cursive;
+        font-size: 28px;
+      }
+      .note {
+        font-size: 11px;
+        opacity: 0.75;
+        margin-top: 12px;
+        text-align: center;
+        line-height: 1.5;
+      }
+      footer {
+        background: var(--deep);
+        color: var(--cream);
+        text-align: center;
+        padding: 0 0 30px;
+        font-size: 11px;
+        letter-spacing: 2px;
+        opacity: 0.9;
+      }
+      .stripes {
+        position: relative;
+      }
+      .stripes.t1 {
+        padding-bottom: 150px;
+      }
+      .stripes.t2 {
+        padding-bottom: 110px;
+      }
+      .tree {
+        position: absolute;
+        pointer-events: none;
+        filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.25));
+      }
+      .tree.l {
+        left: -6px;
+        bottom: 6px;
+        width: 170px;
+        height: 234px;
+      }
+      .tree.r {
+        right: 4px;
+        bottom: 8px;
+        width: 120px;
+        height: 165px;
+      }
+      .holly {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin: 0 auto 14px;
+      }
+      .holly svg {
+        width: 64px;
+        height: 32px;
+      }
+      .holly svg:nth-child(2) {
+        width: 80px;
+        height: 40px;
+      }
+      #snow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+        overflow: hidden;
+      }
+      .fl {
+        position: absolute;
+        top: -12px;
+        color: #fff;
+        text-shadow: 0 0 3px rgba(120, 120, 120, 0.7);
+        animation: fall linear infinite;
+      }
+      @keyframes fall {
+        to {
+          transform: translate(var(--dx), 110vh) rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #snow {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="tree" viewBox="0 0 160 220">
+          <rect x="72" y="196" width="16" height="22" fill="#5a3a22" />
+          <path
+            d="M80 40 L122 100 L108 98 L142 152 L124 150 L156 200 L4 200 L36 150 L18 152 L52 98 L38 100 Z"
+            fill="#355a30"
+          />
+          <path
+            d="M80 40 L108 100 L96 98 L124 150 L110 148 L136 196 L24 196 L50 148 L36 150 L64 98 L52 100 Z"
+            fill="#46703c"
+            opacity=".75"
+          />
+          <path
+            d="M30 168 Q80 186 130 164 M42 128 Q80 144 118 124 M56 88 Q80 98 104 84"
+            stroke="#f7efe6"
+            stroke-width="2.4"
+            fill="none"
+            stroke-dasharray="1 5"
+            stroke-linecap="round"
+          />
+          <g fill="#f7efe6">
+            <circle cx="50" cy="176" r="5" />
+            <circle cx="112" cy="172" r="5" />
+            <circle cx="66" cy="132" r="4.5" />
+            <circle cx="96" cy="108" r="4" />
+            <circle cx="84" cy="188" r="4" />
+          </g>
+          <g fill="#6b1620">
+            <path d="M80 66 l-9 -5 v10z M80 66 l9 -5 v10z" />
+            <circle cx="80" cy="66" r="2.5" />
+            <path d="M60 112 l-9 -5 v10z M60 112 l9 -5 v10z" />
+            <circle cx="60" cy="112" r="2.5" />
+            <path d="M104 140 l-9 -5 v10z M104 140 l9 -5 v10z" />
+            <circle cx="104" cy="140" r="2.5" />
+            <path d="M44 150 l-9 -5 v10z M44 150 l9 -5 v10z" />
+            <circle cx="44" cy="150" r="2.5" />
+            <path d="M122 186 l-9 -5 v10z M122 186 l9 -5 v10z" />
+            <circle cx="122" cy="186" r="2.5" />
+          </g>
+          <path
+            d="M80 6 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z"
+            fill="#d9b36a"
+            stroke="#a8782b"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="holly" viewBox="0 0 80 40">
+          <path
+            d="M40 22 Q26 2 8 14 Q20 30 40 22Z M40 22 Q54 2 72 14 Q60 30 40 22Z"
+            fill="#3f6a3a"
+            stroke="#2c4a28"
+            stroke-width="1"
+          />
+          <path
+            d="M40 22 Q24 30 14 36 M40 22 Q56 30 66 36"
+            stroke="#2c4a28"
+            fill="none"
+          />
+          <g fill="#b3261e">
+            <circle cx="36" cy="25" r="5" />
+            <circle cx="45" cy="26" r="5" />
+            <circle cx="40" cy="19" r="5" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <div id="snow" aria-hidden="true"></div>
+    <div class="wrap">
+      <section class="stripes t1">
+        <div class="card">
+          <div class="inner">
+            <p class="script" style="text-align: left">El</p>
+            <p class="title" style="text-align: left">Spaconalep</p>
+            <p class="script" style="text-align: center; margin-top: 6px">
+              Te invita a su
+            </p>
+            <p
+              class="title big"
+              style="text-align: right; margin-top: 14px; line-height: 1.1"
+            >
+              Posada<br />Navideña
+            </p>
+            <div class="photo" id="photo">
+              <img
+                id="img"
+                alt="Logo SPACONALEP"
+                src="data:image/jpeg;base64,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"
+              />
+            </div>
+            <p class="script" style="font-size: 26px">Miércoles</p>
+            <p class="gold">16</p>
+            <p class="script" style="font-size: 26px">Diciembre</p>
+            <p class="gold" style="font-size: 28px; margin-top: 14px">
+              15:00<br />–<br />19:00
+            </p>
+          </div>
+        </div>
+        <svg class="tree l"><use href="#tree" /></svg>
+      </section>
+
+      <section class="count" aria-label="Cuenta regresiva">
+        <div><b id="d">--</b><span>días</span></div>
+        <div><b id="h">--</b><span>hrs</span></div>
+        <div><b id="m">--</b><span>min</span></div>
+        <div><b id="s">--</b><span>seg</span></div>
+      </section>
+
+      <section class="quote">
+        <div class="holly">
+          <svg><use href="#holly" /></svg><svg><use href="#holly" /></svg
+          ><svg><use href="#holly" /></svg>
+        </div>
+        Compartamos juntos la alegría de la navidad en un ambiente de
+        compañerismo y amistad
+      </section>
+
+      <section class="stripes t2">
+        <div class="card">
+          <div class="inner">
+            <p class="script" style="margin-top: 10px">
+              Sigamos fortaleciendo nuestra gran familia SPACONALEP
+            </p>
+            <p class="addr">Dirección</p>
+            <p class="addr-t">
+              Perif. de la Juventud, Colinas del Sol III Etapa, 31110 Chihuahua,
+              Chih.
+            </p>
+            <a
+              class="btn"
+              target="_blank"
+              rel="noopener"
+              href="https://www.google.com/maps/place/Hotel+Mar%C3%ADa+Bonita+Chihuahua/@28.6577654,-106.1681212,13z/data=!4m13!1m2!2m1!1sMar%C3%ADa+Bonita!3m9!1s0x86ea439d166d039b:0x13bbfd3358daf421!5m2!4m1!1i2!8m2!3d28.6577654!4d-106.1269225!15sCg1NYXLDrWEgQm9uaXRhWg8iDW1hcsOtYSBib25pdGGSAQVob3RlbJoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VNemNpMUhNSHBuUlJBQuABAPoBBAgAED4!16s%2Fg%2F11kqrqjd7l!5m1!1e2?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+              >Ver cómo llegar</a
+            >
+          </div>
+        </div>
+        <svg class="tree r"><use href="#tree" /></svg>
+      </section>
+
+      <section class="rsvp" id="rsvp">
+        <div class="holly">
+          <svg><use href="#holly" /></svg><svg><use href="#holly" /></svg
+          ><svg><use href="#holly" /></svg>
+        </div>
+        <p class="s">
+          Esperamos contar con tu asistencia, confirma antes del 16 de diciembre
+        </p>
+        <button class="btn" id="open" type="button">
+          Confirmar asistencia
+        </button>
+        <form id="f" autocomplete="off">
+          <label for="n">TU NOMBRE</label>
+          <input id="n" required maxlength="80" />
+          <label for="g">NÚMERO DE ASISTENTES</label>
+          <input id="g" type="number" min="1" max="10" value="1" />
+          <label for="c">COMENTARIOS (OPCIONAL)</label>
+          <textarea id="c" rows="2" maxlength="300"></textarea>
+          <p style="text-align: center; margin: 22px 0 0">
+            <button class="btn" type="submit">Enviar confirmación</button>
+          </p>
+          <p class="note">
+            Se abrirá tu app de correo con la confirmación lista para enviar.
+          </p>
+        </form>
+        <p class="ok" id="ok">¡Gracias! Te esperamos.</p>
+      </section>
+      <footer>SPACONALEP · POSADA NAVIDEÑA 2026</footer>
+    </div>
+
+    <script>
+      var TO = "vromeropacheco@gmail.com";
+      var target = new Date(2026, 11, 16, 15, 0, 0).getTime();
+      function p(n) {
+        return String(n).padStart(2, "0");
+      }
+      function tick() {
+        var t = Math.max(0, target - Date.now()),
+          s = Math.floor(t / 1000);
+        document.getElementById("d").textContent = p(Math.floor(s / 86400));
+        document.getElementById("h").textContent = p(
+          Math.floor((s % 86400) / 3600),
+        );
+        document.getElementById("m").textContent = p(
+          Math.floor((s % 3600) / 60),
+        );
+        document.getElementById("s").textContent = p(s % 60);
+      }
+      tick();
+      setInterval(tick, 1000);
+      document.getElementById("open").onclick = function () {
+        document.getElementById("f").classList.add("open");
+        this.style.display = "none";
+        document.getElementById("n").focus();
+      };
+      document.getElementById("f").onsubmit = function (e) {
+        e.preventDefault();
+        var n = document.getElementById("n").value.trim(),
+          g = document.getElementById("g").value,
+          c = document.getElementById("c").value.trim();
+        var subj = "Confirmación de asistencia – Posada SPACONALEP";
+        var body =
+          "Hola, confirmo mi asistencia a la Posada Navideña SPACONALEP (miércoles 16 de diciembre, 15:00 a 19:00).\n\nNombre: " +
+          n +
+          "\nAsistentes: " +
+          g +
+          (c ? "\nComentarios: " + c : "") +
+          "\n\n¡Gracias!";
+        var url =
+          "mailto:" +
+          TO +
+          "?subject=" +
+          encodeURIComponent(subj) +
+          "&body=" +
+          encodeURIComponent(body);
+        document.getElementById("ok").style.display = "block";
+        try {
+          window.open(url, "_top");
+        } catch (x) {
+          location.href = url;
+        }
+        document.getElementById("f").classList.remove("open");
+      };
+
+      (function () {
+        var c = document.getElementById("snow");
+        if (!c || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+        for (var i = 0; i < 26; i++) {
+          var e = document.createElement("span");
+          e.className = "fl";
+          e.textContent = i % 3 ? "•" : "❄";
+          e.style.left = Math.random() * 100 + "%";
+          e.style.fontSize = 8 + Math.random() * 12 + "px";
+          e.style.opacity = 0.5 + Math.random() * 0.5;
+          e.style.animationDuration = 9 + Math.random() * 10 + "s";
+          e.style.animationDelay = -Math.random() * 18 + "s";
+          e.style.setProperty("--dx", Math.random() * 80 - 40 + "px");
+          c.appendChild(e);
+        }
+      })();
+    </script>
+  </body>
+</html>
