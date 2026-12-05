@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #8c2a20;
+  --color-deep: #6b2118;
+  --color-cream: #f6e9e2;
+  --color-pine: #1f2a17;
+  --color-gold: #a8782b;
+  --font-cinzel: "Cinzel", serif;
+  --font-vibes: "Great Vibes", cursive;
+  --font-playball: "Playball", cursive;
+}
+
+body {
+  margin: 0;
+  background: #e9e4e1;
+  font-family: var(--font-cinzel);
+  color: var(--color-pine);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Rayas rojas y crema */
+.stripes {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-cream) 0 38px,
+    var(--color-brand) 38px 76px
+  );
+}
+
+/* Esquinas decorativas */
+.corner-tl,
+.corner-br {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border: 2px solid var(--corner, #9bb08f);
+  opacity: 0.7;
+}
+.corner-tl { top: 26px; left: 26px; border-right: 0; border-bottom: 0; }
+.corner-br { bottom: 26px; right: 26px; border-left: 0; border-top: 0; }
+
+/* Nieve */
+@keyframes fall {
+  to { transform: translate(var(--dx), 110vh) rotate(360deg); }
+}
+.flake {
+  position: absolute;
+  top: -12px;
+  color: #fff;
+  text-shadow: 0 0 3px rgba(120, 120, 120, 0.7);
+  animation: fall linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}
